@@ -1,0 +1,45 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tender Radar</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>:root{--paper:#f7f9fb;--paper-2:#e8edf2;--white:#fff;--ink:#13233a;--ink-2:#3d4f66;--ink-3:#5d6e83;--rule:#d3dce6;--blue:#1f4fbf;--blue-soft:#d9e6f7;--good:#0a7a0a;--bad:#b3261e;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--paper:#0f1726;--paper-2:#1a2436;--white:#141e30;--ink:#eef2f7;--ink-2:#c3cedb;--ink-3:#93a3b8;--rule:#2c3a52;--blue:#86b6ef;--blue-soft:#1c3150;--good:#5fc26a;--bad:#ef7a7a;color-scheme:dark}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 'Public Sans',system-ui,sans-serif}
+a{color:var(--blue)}main{max-width:1080px;margin:0 auto;padding:56px 20px 80px}h1,h2{font-family:'Libre Baskerville',Georgia,serif;line-height:1.15;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,58px);margin:0 0 14px}h2{font-size:clamp(24px,3.4vw,32px);margin:56px 0 14px}h3{margin:0 0 6px;font-size:18px}
+.lede{font-size:clamp(18px,2.2vw,21px);color:var(--ink-2);max-width:62ch}.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:34px 0}.stat{background:var(--white);border:1px solid var(--rule);border-radius:12px;padding:18px}
+.stat b{display:block;font-size:38px;line-height:1.1;font-variant-numeric:tabular-nums}.stat span{color:var(--ink-3);font-size:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px}.card{display:block;text-decoration:none;color:inherit;background:var(--white);border:1px solid var(--rule);border-top:4px solid var(--blue);border-radius:12px;padding:20px}
+.card:hover{border-color:var(--blue)}.card p{margin:0;color:var(--ink-2)}.go{display:inline-block;margin-top:12px;font-weight:700;color:var(--blue)}
+.tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:560px;font-variant-numeric:tabular-nums}th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule);vertical-align:top}
+th{font-size:13px;color:var(--ink-3);text-transform:uppercase;letter-spacing:.04em}td.n{text-align:right;white-space:nowrap}.ok{color:var(--good);font-weight:700}.no{color:var(--bad);font-weight:700}
+.note{color:var(--ink-3);font-size:14px}video{width:100%;border-radius:12px;background:#000}footer{border-top:1px solid var(--rule);margin-top:64px;padding-top:20px;color:var(--ink-3);font-size:14px}</style></head><body><main>
+<p class="kicker">Viran challenge · Aaltoes Prompt Strategy Hackathon · 28–29 Nov 2026</p>
+<h1>Tender Radar</h1>
+<p class="lede">See public tenders before they are published: who will buy what, roughly when, and whom to call by when. Explicit, tested rules over public notices, trained across companies with federated learning so no company shares its data.</p>
+<div class="stats">
+<div class="stat"><b>97%</b><span>of the top 1,000 forecasts came true (random pick: 13%)</span></div>
+<div class="stat"><b>0.83</b><span>ranking quality (AUC) on months the model never saw; 0.83 on hidden buyers</span></div>
+<div class="stat"><b>1,411</b><span>of 1,500 forecasts made on 1 Mar 2026 came true within 180 days</span></div>
+<div class="stat"><b>3.75M</b><span>public notices from 232,355 buyers in 44 countries</span></div>
+</div>
+<div class="cards">
+<a class="card" href="map/"><h3>3D map</h3><p>Every forecast for the next 180 days on a map, with Story, Replay the past, Find your company and a pre-market contact pack.</p><span class="go">Open the map →</span></a>
+<a class="card" href="rules/"><h3>Rules walkthrough</h3><p>One claim and one number per chapter, each with its proof: what fired, how often it came true, and what we threw away.</p><span class="go">Read the rules →</span></a>
+<a class="card" href="slides/"><h3>Slides</h3><p>The 13-slide pitch: the problem, the rules, the proof, federated learning, company fit and how to tune it.</p><span class="go">View the slides →</span></a>
+</div>
+<h2>The rules that held</h2>
+<p>Each rule is a deterministic check over notices public on the forecast day. It stays only if it beats the cases where it is silent with non-overlapping 95% intervals, on a final exam the model never saw (forecasts made Mar 2026 to May 2026).</p>
+<div class="tbl"><table><tr><th>Signal</th><th>Came true</th><th>When silent</th><th>Lift</th><th>Lead</th><th>Evidence</th></tr><tr><td>Buyer's own buying rhythm is due</td><td class="n">39%</td><td class="n">9%</td><td class="n">4.4×</td><td class="n">44 d</td><td class="n">272,907</td></tr><tr><td>Cancelled tender, then relaunch</td><td class="n">41%</td><td class="n">12%</td><td class="n">3.3×</td><td class="n">33 d</td><td class="n">57,954</td></tr><tr><td>Advance notice to shorten deadlines</td><td class="n">35%</td><td class="n">13%</td><td class="n">2.7×</td><td class="n">44 d</td><td class="n">17,563</td></tr><tr><td>Advance information notice</td><td class="n">34%</td><td class="n">13%</td><td class="n">2.7×</td><td class="n">46 d</td><td class="n">45,993</td></tr><tr><td>Contract end date is near</td><td class="n">34%</td><td class="n">12%</td><td class="n">2.9×</td><td class="n">51 d</td><td class="n">136,481</td></tr><tr><td>Same buyer, same category, a year ago</td><td class="n">25%</td><td class="n">8%</td><td class="n">2.9×</td><td class="n">56 d</td><td class="n">533,956</td></tr><tr><td>Framework end date is near</td><td class="n">29%</td><td class="n">13%</td><td class="n">2.3×</td><td class="n">59 d</td><td class="n">42,623</td></tr><tr><td>Same buyer, same category, two years ago</td><td class="n">22%</td><td class="n">10%</td><td class="n">2.1×</td><td class="n">59 d</td><td class="n">493,354</td></tr><tr><td>World Bank general procurement notice (outside the EU)</td><td class="n">72%</td><td class="n">27% backwards</td><td class="n">2.6×</td><td class="n">41 d</td><td class="n">173 projects, 79 countries</td></tr></table></div>
+<p class="note">Came true = a call by that buyer in that category within 180 days. Lead = median days from the forecast to the call.</p>
+<h2>What we threw away</h2>
+<div class="tbl"><table><tr><th>Idea</th><th>Result</th></tr>
+<tr><td>EU research grant, then a tender (CORDIS)</td><td class="no">Rejected: 68,353 grants matched to 2,807 buyers, no category follows</td></tr>
+<tr><td>Mined “A then B” category pairs</td><td class="no">Rejected: 0 of 49,601 significant on six years</td></tr>
+<tr><td>Three and four-year purchase cycles</td><td class="no">Rejected: 10% and 11%, below the 14% when silent</td></tr>
+<tr><td>Direct award, then a competitive call</td><td class="no">Rejected: 0 of 131</td></tr>
+<tr><td>Contract change as a weak-incumbent sign</td><td class="no">Rejected: the opposite, 3.2% vs 9.1%</td></tr></table></div>
+<h2>Federated, and live on Maritime</h2>
+<p>29 simulated supplier companies in 25 countries each train their own copy of the model on their own market. Only masked weights travel; the aggregator can read only their sum. Federated: AUC 0.834; all data pooled (not private): 0.836; each company alone: 0.831.</p>
+<p>The same code runs on Maritime: an aggregator machine and a company machine talking over the internet, 20 rounds, 591,612 rows kept local, validation loss 0.2632. <a href="https://api.maritime.sh/a/7175bc31-a9d0-421d-a4ad-83f1604b0e43/status">Live round log</a>.</p>
+<h2>Videos</h2><p class="note">No videos yet. Put MP4 files in the <code>videos/</code> folder of this repo and they appear here.</p>
+<footer><p>Data: TED Search API, © European Union, CC BY 4.0. World Bank procurement notices, CC BY 4.0. CORDIS, © European Union, CC BY 4.0. NUTS regions: © EuroGeographics for the administrative boundaries (Eurostat GISCO). Country shapes: Natural Earth via world-atlas. The Viran dataset was used for training only; its rows are not republished here.</p>
+<p>Supplier companies in the simulation are fictional. Forecasts are probabilities, not announcements.</p></footer>
+</main></body></html>

@@ -1,0 +1,253 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tender Radar rules</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"></head><body><title>Tender Radar Rules</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Layout: one claim and one number per full-height chapter, proof in a drawer; light survey paper, ink-blue numbers. */
+  :root { --paper:#f7f9fb; --paper-2:#e8edf2; --white:#ffffff; --ink:#13233a; --ink-2:#3d4f66; --ink-3:#5d6e83; --rule:#d3dce6; --line:#a9b8c8; --dot:#c3ccd6;
+    --blue:#1f4fbf; --on-blue:#ffffff; --good:#0a7a0a; --warn:#a86a00; --bad:#c62f2f; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --paper:#0f1726; --paper-2:#1a2436; --white:#141e30; --ink:#eef2f7; --ink-2:#c3cedb; --ink-3:#93a3b8;
+    --rule:#26324a; --line:#45556f; --dot:#3a4a64; --blue:#7aa7f0; --on-blue:#0f1726; --good:#5cc35c; --warn:#e0a640; --bad:#ef7a7a; color-scheme: dark; } }
+  :root[data-theme="dark"] { --paper:#0f1726; --paper-2:#1a2436; --white:#141e30; --ink:#eef2f7; --ink-2:#c3cedb; --ink-3:#93a3b8;
+    --rule:#26324a; --line:#45556f; --dot:#3a4a64; --blue:#7aa7f0; --on-blue:#0f1726; --good:#5cc35c; --warn:#e0a640; --bad:#ef7a7a; color-scheme: dark; }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--paper); color:var(--ink); font:16px/1.55 'Public Sans', system-ui, sans-serif; }
+  body { overflow:hidden; }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:2px; }
+  a { color:var(--blue); }
+  #deck { height:100%; overflow-y:auto; padding-left:max(16px, env(safe-area-inset-left, 0px)); padding-right:max(16px, env(safe-area-inset-right, 0px)); scroll-snap-type:y mandatory; scroll-behavior:smooth; }
+  section.ch { min-height:100%; scroll-snap-align:start; display:grid; grid-template-columns:minmax(0, 1.15fr) minmax(0, 1fr); gap:56px; align-items:center; padding-block:72px; padding-inline:max(24px, 6vw); border-bottom:1px solid var(--rule); }
+  section.ch:nth-child(even) { background:var(--white); }
+  .count { font-size:14px; color:var(--ink-3); letter-spacing:.2px; }
+  h1 { font-family:'Libre Baskerville', Georgia, serif; font-size:clamp(44px, 6.5vw, 96px); line-height:1.05; margin:10px 0 18px; letter-spacing:-1px; }
+  h2 { font-family:'Libre Baskerville', Georgia, serif; font-size:clamp(30px, 3.8vw, 54px); line-height:1.12; margin:8px 0 14px; letter-spacing:-.5px; max-width:18ch; }
+  h1, h2 { text-wrap:balance; }
+  .ch > div { min-width:0; }
+  .lede { font-size:clamp(17px, 1.5vw, 21px); color:var(--ink-2); max-width:52ch; }
+  .num { font-family:'Libre Baskerville', Georgia, serif; font-size:clamp(52px, 7vw, 118px); overflow-wrap:anywhere; line-height:1; color:var(--blue); letter-spacing:-2px; }
+  .num small { font-size:.32em; color:var(--ink-3); letter-spacing:0; margin-left:12px; }
+  .cap { font-size:clamp(16px, 1.4vw, 20px); color:var(--ink-2); margin-top:12px; max-width:40ch; }
+  .vs { display:grid; grid-template-columns:150px 1fr 70px; gap:10px; align-items:center; font-size:15px; margin:8px 0; max-width:520px; }
+  .vs .track { height:14px; background:var(--paper-2); border-radius:7px; overflow:hidden; }
+  .vs .fill { display:block; height:100%; border-radius:7px; background:var(--blue); }
+  .vs .fill.base { background:var(--line); }
+  .vs b { text-align:right; font-variant-numeric:tabular-nums; }
+  .btn { background:var(--white); border:1px solid var(--line); border-radius:6px; padding:9px 16px; cursor:pointer; font:inherit; color:var(--ink); }
+  .btn:hover { border-color:var(--ink); }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:var(--on-blue); font-weight:600; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:22px; }
+  .keys { font-size:13px; color:var(--ink-3); margin-top:18px; }
+  .tl { display:flex; flex-direction:column; gap:12px; margin-top:8px; }
+  .tl div { display:grid; grid-template-columns:16px 130px 1fr; gap:12px; align-items:baseline; font-size:16px; }
+  .tl i { width:12px; height:12px; border-radius:6px; display:inline-block; background:var(--blue); }
+  .tl i.end { background:var(--good); }
+  .tl i.now { background:var(--ink); }
+  .tl span { color:var(--ink-2); }
+  .open { margin-top:20px; }
+  /* proof drawer */
+  #proof { position:fixed; top:0; right:0; bottom:0; width:min(620px, 100vw); background:var(--white); border-left:2px solid var(--ink); transform:translateX(105%); transition:transform .25s ease; overflow:auto; padding:env(safe-area-inset-top, 0px) calc(24px + env(safe-area-inset-right, 0px)) calc(40px + env(safe-area-inset-bottom, 0px)) 24px; z-index:10; }
+  #proof.open { transform:none; }
+  #proof header { position:sticky; top:0; background:var(--white); padding:22px 0 12px; border-bottom:1px solid var(--rule); margin-bottom:14px; display:flex; gap:12px; align-items:flex-start; }
+  #proof header h3 { font-family:'Libre Baskerville', Georgia, serif; font-size:24px; margin:0; flex:1; line-height:1.25; }
+  #proof .close { border:1px solid var(--line); color:var(--ink); background:var(--white); border-radius:6px; width:34px; height:34px; cursor:pointer; flex:none; }
+  table { border-collapse:collapse; width:100%; font-size:14px; margin:8px 0 16px; display:block; overflow-x:auto; }
+  th, td { text-align:left; padding:7px 8px; border-bottom:1px solid var(--rule); vertical-align:top; }
+  th { font-weight:600; color:var(--ink-2); }
+  td.n { text-align:right; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--good); font-weight:600; } .no { color:var(--bad); font-weight:600; } .wait { color:var(--warn); font-weight:600; }
+  .note { font-size:14px; color:var(--ink-3); }
+  #nav { position:fixed; right:calc(18px + env(safe-area-inset-right, 0px)); top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:7px; z-index:5; }
+  #nav button { width:10px; height:10px; border-radius:5px; border:0; background:var(--dot); cursor:pointer; padding:0; }
+  #nav button.on { background:var(--blue); height:24px; }
+  #bar { position:fixed; left:0; top:env(safe-area-inset-top, 0px); height:3px; background:var(--blue); width:0; z-index:6; transition:width .2s; }
+  body.present #nav, body.present .keys, body.present .row { display:none; }
+  @media (max-width: 860px) { section.ch { grid-template-columns:minmax(0, 1fr); gap:24px; padding-block:56px; padding-inline:6px; } #nav { display:none; } }
+  @media (prefers-reduced-motion: reduce) { #deck { scroll-behavior:auto; } #proof { transition:none; } }
+</style>
+<div id="bar"></div>
+<main id="deck"></main>
+<nav id="nav" aria-label="Chapters"></nav>
+<aside id="proof" aria-live="polite"></aside>
+<script type="module">
+const $ = s => document.querySelector(s);
+let D = null;
+try { D = await (await fetch('data/story.json')).json(); } catch (e) { D = { stats: {}, metrics: { test: {} }, proof: [], companies: [], replay: [] }; }
+const S = D.stats || {}, T = D.metrics?.test || {};
+const fmt = n => n == null ? 'n/a' : Number(n).toLocaleString('en-GB');
+const pct = x => x == null || isNaN(x) ? 'n/a' : `${Math.round(x * 100)}%`;
+const fmtD = s => new Date(s).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clean = t => String(t || '').replace(/^.*? – .*? – /, '');
+const card = r => (S.rule_cards?.test || []).find(c => c.rule === r) || {};
+const vs = (a, al, b, bl) => `<div class="vs"><span>${al}</span><span class="track"><span class="fill" style="width:${Math.min(100, a * 100)}%"></span></span><b>${pct(a)}</b></div>
+  <div class="vs"><span>${bl}</span><span class="track"><span class="fill base" style="width:${Math.min(100, b * 100)}%"></span></span><b>${pct(b)}</b></div>`;
+const RULE = { pin_cfc: 'Advance notice used as the call', pin_rtl: 'Advance notice to shorten deadlines', pin_only: 'Advance information notice', cancel: 'Cancelled, will relaunch',
+  clock: 'Contract expiry clock', clock_fw: 'Framework expiry clock', clock_renew: 'Expiry clock with renewal options', anniv1: 'One-year cycle', anniv2: 'Two-year cycle',
+  anniv3: 'Three-year cycle', anniv4: 'Four-year cycle', rec_due: "Buyer's own rhythm", angle: 'Mined "A then B" pair', grant: 'EU research grant' };
+const cardsTable = rules => `<table><tr><th>Rule</th><th>Fired</th><th>Came true</th><th>When silent</th><th>Verdict</th></tr>${rules.map(r => { const c = card(r);
+  return `<tr><td>${RULE[r] || r}</td><td class="n">${fmt(c.fires)}</td><td class="n">${pct(c.precision)}</td><td class="n">${pct(c.control)}</td><td class="${c.holds ? 'ok' : 'no'}">${c.holds ? 'holds' : c.fires ? 'dropped' : 'rejected'}</td></tr>`; }).join('')}</table>
+  <p class="note">Final exam: forecasts made ${EXAM}, never used to build or tune anything. “When silent” = buyer and category pairs where the rule did not fire.</p>`;
+const mon = s => new Date(s).toLocaleDateString('en-GB', { month: 'short' });
+const EXAM = S.splits?.test ? `${mon(S.splits.test[0])} to ${mon(S.splits.test.slice(-1)[0])} ${S.splits.test[0].slice(0, 4)}` : 'in the final-exam period';
+const rs = card('rec_due'), clock = card('clock'), renew = card('clock_renew'), can = card('cancel'), prtl = card('pin_rtl'), ponly = card('pin_only'), pcfc = card('pin_cfc');
+const wb = (S.signal_lab?.sources || []).find(s => /World Bank/.test(s.source)) || {};
+const gr = (S.signal_lab?.sources || []).find(s => /CORDIS/.test(s.source)) || {};
+const sw = S.swarm || [], swl = sw.slice(-1)[0] || {};
+const co = id => (D.companies || []).find(c => c.id === id) || { funnel: [] };
+const kal = co('kalliora');
+const pr = S.pr || [];
+const p70 = pr.find(r => r.thr >= .7) || {};
+const proofs = D.proof || [];
+const rep = (D.replay || [])[0] || {};
+
+const CH = [
+  { k: 'hero', html: () => `<div><div class="count">Viran challenge: win before the tender drops</div><h1>The rules side of Before the tender.</h1>
+      <p class="lede">Every forecast here comes from explicit rules about public notices: what fired, when, and how often it came true on data the model never saw. These are the relationships we can add to the routes in Before the tender.</p>
+      <div class="row"><button class="btn primary" id="auto">60 seconds</button><button class="btn" id="walk">Walk through it</button><a class="btn" href="../map/">Open the 3D map</a></div>
+      <p class="keys">Arrow keys: next and back. Enter: open the proof. P: present. Esc: close.</p></div>
+      <div><div class="num">${fmt(S.n_events)}</div><p class="cap">public notices read, from ${fmt(S.n_buyers)} buyers in ${S.n_countries || 'n/a'} countries</p></div>`,
+    proof: () => `<h3>Where the data comes from</h3><table><tr><th>Source</th><th>What we take</th></tr>
+      <tr><td>TED Search API (no key)</td><td>Calls and prior notices 2020 to 2026; awards with contract end dates from Nov 2023</td></tr>
+      <tr><td>Viran dataset</td><td>32 countries incl. Hilma, Doffin, Boamp, TenderNed, Mercell, BASE</td></tr>
+      <tr><td>CORDIS (EU research grants)</td><td>Signed grants of universities, research and public bodies, matched by VAT number</td></tr>
+      <tr><td>World Bank procurement notices</td><td>General procurement notices and specific tenders, 79 countries outside the EU</td></tr></table>
+      <p class="note">Buyers are keyed by country and national id. Placeholder ids shared by unrelated buyers, such as ORG-0001 in Germany, fall back to the name.</p>` },
+  { k: 'rhythm', html: () => `<div><div class="count">01 · Buyer’s rhythm</div><h2>Every buyer has its own clock.</h2>
+      <p class="lede">If a buyer tenders the same category at a regular interval, the next call is due at its last call plus its usual gap. This is our strongest single rule.</p>
+      ${vs(rs.precision, 'rhythm says due', rs.control, 'rhythm silent')}</div>
+      <div><div class="num">${rs.precision && rs.control ? (rs.precision / rs.control).toFixed(1) + '×' : 'n/a'}</div><p class="cap">more likely to tender within ${D.horizon_days || 60} days, across ${fmt(rs.fires)} checks</p></div>`,
+    proof: () => cardsTable(['rec_due', 'anniv1', 'anniv2', 'anniv3', 'anniv4']) },
+  { k: 'cycle', html: () => `<div><div class="count">02 · Purchase cycles</div><h2>Same buyer, same category, a year later.</h2>
+      <p class="lede">Contracts and frameworks run for set terms, so a buyer’s purchases come back on the calendar. The Czech state IT agency showed it within three days.</p>
+      <div class="tl"><div><i></i><b>28 Mar 2025</b><span>Call: IT services framework (SAP consultants)</span></div><div><i class="now"></i><b>1 Mar 2026</b><span>Our forecast: one-year cycle due, 81%</span></div><div><i class="end"></i><b>25 Mar 2026</b><span>Call published: IT services framework (network support)</span></div></div></div>
+      <div><div class="num">1–2<small>years</small></div><p class="cap">one and two-year cycles hold on the final exam; three and four-year cycles did worse than silence and were dropped</p></div>`,
+    proof: () => cardsTable(['anniv1', 'anniv2', 'anniv3', 'anniv4']) },
+  { k: 'pin', html: () => `<div><div class="count">03 · Announced in advance</div><h2>Buyers often say it first.</h2>
+      <p class="lede">EU buyers publish prior information notices of different kinds. Each kind has its own lead time and its own hit rate, so we treat them as separate rules.</p>
+      ${vs(ponly.precision, 'after an advance notice', ponly.control, 'no notice')}</div>
+      <div><div class="num">${Math.round(ponly.lead_median || 46)}<small>days</small></div><p class="cap">median warning from an advance information notice, ${fmt(ponly.fires)} checks; ${pct(ponly.precision)} become a call within ${D.horizon_days || 180} days</p></div>`,
+    proof: () => `<h3>On Viran’s dataset</h3><table><tr><th>Kind of notice</th><th>Came true</th><th>Backwards</th><th>Lead</th></tr>
+      <tr><td>Advance notice to shorten deadlines</td><td class="n">53%</td><td class="n">1%</td><td class="n">82 d</td></tr>
+      <tr><td>National advance notice, within a year</td><td class="n">57%</td><td class="n">8%</td><td class="n">111 d</td></tr>
+      <tr><td>Market consultation</td><td class="n">33%</td><td class="n">0%</td><td class="n">103 d</td></tr>
+      <tr><td>Advance notice used as the call</td><td colspan="3">77% on Viran data; on six years of TED it holds but is weak (${pct(pcfc.precision)} vs ${pct(pcfc.control)})</td></tr></table>
+      <p class="note">Viran dataset, same buyer, title match or same procedure, backwards search as placebo.</p><h3>On six years of TED</h3>${cardsTable(['pin_rtl', 'pin_only', 'pin_cfc'])}` },
+  { k: 'clock', html: () => `<div><div class="count">04 · The expiry clock</div><h2>A contract’s end date is a countdown.</h2>
+      <p class="lede">The re-tender comes before the old contract ends, by a gap that differs by country. We learn the gap from data, so the clock is set per country.</p>
+      ${vs(clock.precision, 'stated end date', renew.precision, 'end plus renewals')}
+      <p class="note">Viran asked whether the maximum renewals help. On our data the stated end date predicts the re-tender better.</p></div>
+      <div><div class="num">${Math.round(S.gap?._global || 84)}<small>days</small></div><p class="cap">median from call to contract start; ${Math.round(S.gap?.PL || 67)} days in Poland, ${Math.round(S.gap?.MT || 138)} in Malta</p></div>`,
+    proof: () => `${cardsTable(['clock', 'clock_fw', 'clock_renew'])}<h3>Call to contract start, by country (days)</h3><table><tr><th>Country</th><th>Gap</th><th>Country</th><th>Gap</th></tr>${(() => {
+      const g = Object.entries(S.gap || {}).filter(([k]) => k !== '_global').sort((a, b) => a[1] - b[1]); const h = Math.ceil(g.length / 2);
+      return g.slice(0, h).map((x, i) => `<tr><td>${x[0]}</td><td class="n">${Math.round(x[1])}</td><td>${g[h + i]?.[0] || ''}</td><td class="n">${g[h + i] ? Math.round(g[h + i][1]) : ''}</td></tr>`).join(''); })()}</table>` },
+  { k: 'cancel', html: () => `<div><div class="count">05 · Relaunch</div><h2>A cancelled tender comes back.</h2>
+      <p class="lede">When a procedure is cancelled, the need does not go away. ${pct(can.precision)} come back within six months, usually within five weeks.</p>${vs(can.precision, 'after a cancellation', can.control, 'no cancellation')}</div>
+      <div><div class="num">${Math.round(can.lead_median || 33)}<small>days</small></div><p class="cap">median from cancellation to relaunch, ${fmt(can.fires)} checks on six years of TED</p></div>`,
+    proof: () => `${cardsTable(['cancel'])}<p class="note">Viran dataset: 51% vs 14% backwards, 40 days. Matches Before the tender’s “no winner” route (28% vs 4.7% within 90 days): independent tests, same direction.</p>` },
+  { k: 'angle', html: () => `<div><div class="count">06 · Mined, then rejected</div><h2>A pair that looks real can be noise.</h2>
+      <p class="lede">With no human input, the miner compares buyers who bought A then B against B then A. On Viran’s year it rediscovered Viran’s own example, a new building then furniture. On six years of TED none survived.</p>
+      <div class="tl"><div><i></i><b>14 Feb 2020</b><span>Norway: school extension, construction</span></div><div><i class="end"></i><b>14 May 2020</b><span>Same buyer: furniture for the school</span></div></div></div>
+      <div><div class="num">0<small>of 49,601</small></div><p class="cap">category pairs significant on six years of TED after false-discovery control, so the model does not use them</p></div>`,
+    proof: () => `<table><tr><th>A, then</th><th>B</th><th>Lift</th><th>Lead</th></tr><tr><td>Construction works</td><td>Furniture</td><td class="n">2.4</td><td class="n">236 d</td></tr>
+      <tr><td>Building works</td><td>Medical equipment</td><td class="n">4.6</td><td class="n">161 d</td></tr><tr><td>Construction works</td><td>Telecom and AV</td><td class="n">3.7</td><td class="n">99 d</td></tr>
+      <tr><td>Furniture</td><td>Lab instruments</td><td class="n">2.4</td><td class="n">46 d</td></tr></table>
+      <p class="note">Found on Viran’s dataset with buyer-level counting and a backwards placebo. Retested on six years of TED (49,601 pairs, Benjamini–Hochberg per source): none significant. Single real cases exist, like the school above, but they do not beat chance at scale.</p>` },
+  { k: 'wb', html: () => `<div><div class="count">07 · Outside the EU</div><h2>The World Bank announces before it buys.</h2>
+      <p class="lede">A World Bank project publishes a general procurement notice, then its specific tenders. Same test as every rule: forward against backwards in time.</p>
+      ${vs(wb.precision ?? .72, 'notice, then tender', wb.placebo ?? .27, 'same search backwards')}</div>
+      <div><div class="num">${wb.countries || 79}</div><p class="cap">countries, median ${Math.round(wb.lead_median ?? 41)} days of warning, ${fmt(wb.gpn_tested)} projects tested out of sample</p></div>`,
+    proof: () => `<table><tr><th>Measure</th><th>Value</th></tr><tr><td>Followed by a specific tender within 180 days</td><td class="n">${pct(wb.precision)}</td></tr>
+      <tr><td>Same search backwards</td><td class="n">${pct(wb.placebo)}</td></tr><tr><td>95% interval, forward</td><td class="n">${(wb.ci || []).map(pct).join(' to ')}</td></tr>
+      <tr><td>Lead time, middle half</td><td class="n">${(wb.lead_iqr || []).map(Math.round).join(' to ')} d</td></tr></table><p class="note">Source: World Bank procurement notices API, open, no key.</p>` },
+  { k: 'grant', html: () => `<div><div class="count">08 · Grants by identity</div><h2>A research grant names the buyer, but not the timing.</h2>
+      <p class="lede">The idea: universities and hospitals that sign EU research grants tender equipment soon after. We matched grants to tender buyers by VAT number and tested it like every other rule. It did not hold.</p></div>
+      <div><div class="num">${fmt(gr.events || 68353)}</div><p class="cap">EU research grants matched to ${fmt(gr.buyers || 2807)} tender buyers; no tender category follows them significantly</p></div>`,
+    proof: () => `<table><tr><th>Step</th><th>Result</th></tr><tr><td>Public-body grants of €50k or more (2019 on)</td><td class="n">109,814</td></tr>
+      <tr><td>Matched by VAT or national id</td><td class="n">49,739</td></tr><tr><td>Matched by exact name</td><td class="n">18,614</td></tr><tr><td>Distinct tender buyers</td><td class="n">${fmt(gr.buyers || 2807)}</td></tr><tr><td>Categories that follow a grant (significant)</td><td class="n">0</td></tr></table>
+      <p class="note">Six years of TED, learning period only, buyer-level counts against a backwards placebo. The matching itself works; the timing signal is not there. Before the tender’s code route may still find grants that name the thing being bought.</p>` },
+  { k: 'fit', html: () => `<div><div class="count">09 · Can they win it?</div><h2>A forecast only helps if the company can bid.</h2>
+      <p class="lede">From Viran’s lunch answers: legal entity, category, physical range, capacity (buyers may ask for twice the yearly value), unsure requirements, and company size.</p>
+      ${(kal.funnel || []).map(f => `<div class="vs"><span>${{ 'all forecasts': 'all forecasts', legal: 'can bid there', category: 'sells it', range: 'within range', capacity: 'can carry it', 'confident enough': 'shortlist' }[f.stage] || f.stage}</span><span class="track"><span class="fill" style="width:${f.n / (kal.funnel[0]?.n || 1) * 100}%"></span></span><b>${fmt(f.n)}</b></div>`).join('')}</div>
+      <div><div class="num">${fmt(kal.funnel?.[0]?.n)} → ${fmt(kal.funnel?.slice(-1)[0]?.n)}</div><p class="cap">forecasts down to the shortlist of a small Finnish builder working in two regions</p></div>`,
+    proof: () => `<table><tr><th>Company</th><th>All</th><th>Legal</th><th>Sells</th><th>Range</th><th>Capacity</th><th>Shortlist</th></tr>${['kalliora', 'medisvea', 'arcbolt', 'hoshimi'].map(id => { const c = co(id);
+      return `<tr><td>${esc(c.name || id)} (${c.size || ''})</td>${(c.funnel || []).map(f => `<td class="n">${fmt(f.n)}</td>`).join('')}</tr>`; }).join('')}</table>
+      <p class="note">Small companies get a few forecasts we are very sure of; large ones get every semi-match. The Japanese firm has no EU entity, so it gets nothing.</p>` },
+  { k: 'fed', html: () => `<div><div class="count">10 · Federated</div><h2>Learning together, sharing nothing.</h2>
+      <p class="lede">29 simulated suppliers in 25 countries each train on their own market. Only masked weights travel; calibration uses only counts per score bin.</p>
+      ${(() => { const m = Object.fromEntries((S.company_models || []).map(r => [r.model, r])), row = (l, v) => `<div class="vs"><span>${l}</span><span class="track"><span class="fill" style="width:${Math.max(0, (v - .5) * 200)}%"></span></span><b>${v?.toFixed(2) ?? 'n/a'}</b></div>`;
+        return row('federated', m.federated?.auc) + row('pooled, not private', m.central?.auc) + row('company alone', m.local_only?.auc) + '<p class="note">Ranking quality (AUC): 0.5 is a coin flip, 1.0 is perfect.</p>'; })()}</div>
+      <div><div class="num">0<small>rows shared</small></div><p class="cap">within 0.002 of pooling everything, and slightly better on average than each company training alone</p></div>`,
+    proof: () => `<table><tr><th>Model</th><th>AUC</th><th>Average precision</th></tr>${(S.company_models || []).map(r => `<tr><td>${r.model.replace('_', ' ')}</td><td class="n">${r.auc?.toFixed(3)}</td><td class="n">${r.ap?.toFixed(3)}</td></tr>`).join('')}</table>
+      <p class="note">Averages over companies on the final exam. The same code runs live on Maritime: an aggregator machine and a company machine over the internet${swl.rows ? `, ${sw.length} rounds, ${fmt(swl.clients)} companies, ${fmt(swl.rows)} rows kept local, validation loss ${swl.val_loss.toFixed(4)}` : ''}, the same result as the local run.</p>` },
+  { k: 'proof', html: () => `<div><div class="count">11 · Proof</div><h2>We checked it on months it never saw.</h2>
+      <p class="lede">Learn, tune and final exam are separate periods with gaps between them, and 15% of buyers stay hidden until the exam.</p>
+      ${vs(T['p@1000'] ?? 0, 'top 1,000 forecasts', T.base ?? 0, 'random pick')}</div>
+      <div><div class="num">${pct(T['p@1000'])}</div><p class="cap">of the top 1,000 forecasts came true. Replay of ${rep.t ? fmtD(rep.t) : 'the first exam day'}: ${fmt(rep.hits)} of ${fmt(rep.n)} came true.</p></div>`,
+    proof: () => `<h3>Dated cases: signal, forecast, tender</h3>${proofs.slice(0, 12).map(c => `<p><b>${esc(c.buyer_name || c.buyer)}</b>, ${c.country}, ${esc(c.category)}<br>
+      ${(c.signals || []).slice(-2).map(s => `${fmtD(s.date)} ${esc(s.kind.replace('_', ' '))}${s.url ? ` <a href="${s.url}" target="_blank" rel="noopener">${s.nid}</a>` : ''}`).join('<br>')}<br>
+      forecast ${fmtD(c.snapshot)} at ${pct(c.p)}, tender ${c.outcome?.date ? fmtD(c.outcome.date) : ''}${c.outcome?.url ? ` <a href="${c.outcome.url}" target="_blank" rel="noopener">${c.outcome.nid}</a>` : ''}<br><span class="note">${esc(clean(c.outcome?.title).slice(0, 110))}</span></p>`).join('')}` },
+  { k: 'dial', html: () => `<div><div class="count">12 · One dial</div><h2>False alarms or misses: you choose.</h2>
+      <p class="lede">Viran said misses hurt more, up to a point. The probabilities are calibrated, so the dial means what it says.</p>
+      <input id="dial" type="range" min="0" max="${Math.max(0, pr.length - 1)}" value="${Math.max(0, pr.findIndex(r => r.thr >= .3))}" style="width:100%;max-width:520px" aria-label="Alert threshold"><div id="dialOut"></div></div>
+      <div><div class="num">${pct(p70.precision)}</div><p class="cap">of forecasts at 70% or more came true</p></div>`,
+    proof: () => `<table><tr><th>Alert at</th><th>Came true</th><th>Tenders caught</th><th>Alerts per day</th></tr>${pr.map(r => `<tr><td>${pct(r.thr)}</td><td class="n">${pct(r.precision)}</td><td class="n">${pct(r.recall)}</td><td class="n">${fmt(Math.round(r.alerts_per_snapshot))}</td></tr>`).join('')}</table>
+      <p class="note">Other knobs: rule time windows, which rules are on, the company-size threshold and the penalty per unknown requirement.</p>` },
+  { k: 'no', html: () => `<div><div class="count">13 · What we threw away</div><h2>The test bench can say no.</h2>
+      <p class="lede">A rule stays only if it beats the cases where it is silent with non-overlapping 95% intervals and improves the model. These did not.</p></div>
+      <div><div class="num">8</div><p class="cap">rules rejected, kept on record so nobody retries them blind</p></div>`,
+    proof: () => `<table><tr><th>Rejected rule</th><th>Why</th></tr><tr><td>EU research grant, then a tender</td><td>${fmt(gr.events || 68353)} grants matched, no category follows significantly</td></tr>
+      <tr><td>Mined “A then B” category pairs</td><td>0 of 49,601 significant on six years of TED</td></tr>
+      <tr><td>Three and four-year cycles</td><td>Worse than silence: ${pct(card('anniv3').precision)} and ${pct(card('anniv4').precision)} vs ${pct(card('anniv3').control)}</td></tr>
+      <tr><td>Direct award, then competitive call</td><td>0 of 131</td></tr>
+      <tr><td>Documents say “a separate procurement will follow”</td><td>No better than control (11% vs 9%)</td></tr><tr><td>Contract change as a weak-incumbent sign</td><td>Opposite: 3.2% vs 9.1%</td></tr>
+      <tr><td>Construction, then cleaning within a year</td><td>Not significant</td></tr></table>
+      <p class="note">Three and four-year cycles count as two rules, so eight in all.</p>` },
+  { k: 'merge', html: () => `<div><div class="count">14 · Together</div><h2>What this adds to Before the tender.</h2>
+      <p class="lede">His routes find new kinds of trace. Ours time them, test them the same way and fit them to a company. Each row is a rule his pipeline can call.</p></div>
+      <div><div class="num">9</div><p class="cap">pieces his algorithm can plug in; open the proof for the list</p></div>`,
+    proof: () => `<table><tr><th>His route</th><th>What ours adds</th></tr>
+      <tr><td>Buyer’s own calendar</td><td>Rhythm and 1 and 2-year cycle rules, our strongest (${rs.precision && rs.control ? (rs.precision / rs.control).toFixed(1) + '×' : ''})</td></tr>
+      <tr><td>Old contract runs out</td><td>Country-specific call-to-start gaps (${Math.round(S.gap?.PL || 67)} to ${Math.round(S.gap?.MT || 138)} days) and the renewal answer: use the stated end date</td></tr>
+      <tr><td>Consultation or prior notice</td><td>Separate rules per notice kind, each with its own lead time</td></tr>
+      <tr><td>No winner, court cancels</td><td>Relaunch rule, ${pct(can.precision)} vs ${pct(can.control)} on six years of TED: an independent second test</td></tr>
+      <tr><td>A new building is a clock</td><td>A warning: 49,601 A-then-B pairs tested on six years, none significant. Test each pair before trusting it</td></tr>
+      <tr><td>A grant names the thing</td><td>A warning: ${fmt(gr.events || 68353)} grants matched by VAT number, no timing signal. Use grant codes, not grant timing</td></tr>
+      <tr><td>New: outside the EU</td><td>World Bank notices, 79 countries</td></tr>
+      <tr><td>New: can they win it</td><td>Legal entity, range, capacity and size filters per company</td></tr>
+      <tr><td>New: privacy and honesty</td><td>Federated training, federated calibration, leak-free splits with hidden buyers</td></tr></table>` },
+];
+
+// render
+$('#deck').innerHTML = CH.map((c, i) => `<section class="ch" id="c${i}" data-i="${i}">${c.html()}${c.proof ? '' : ''}</section>`).join('');
+CH.forEach((c, i) => { if (!c.proof || i === 0) return; const s = $(`#c${i} > div`); s.insertAdjacentHTML('beforeend', `<p class="open"><button class="btn" data-proof="${i}">Open the proof</button></p>`); });
+$('#c0 > div').insertAdjacentHTML('beforeend', '');
+$('#nav').innerHTML = CH.map((c, i) => `<button data-go="${i}" aria-label="Chapter ${i}"></button>`).join('');
+const secs = [...document.querySelectorAll('section.ch')];
+let cur = 0;
+let lastGo = 0;
+const go = i => { cur = Math.max(0, Math.min(CH.length - 1, i)); lastGo = performance.now(); secs[cur].scrollIntoView(); };
+const obs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { cur = +e.target.dataset.i; document.querySelectorAll('#nav button').forEach((b, k) => b.classList.toggle('on', k === cur)); $('#bar').style.width = `${cur / (CH.length - 1) * 100}%`; history.replaceState(null, '', '#' + cur); } }), { threshold: .55 });
+secs.forEach(s => obs.observe(s));
+function openProof(i) { const c = CH[i]; if (!c.proof) return; $('#proof').innerHTML = `<header><h3>${esc(secs[i].querySelector('h2,h1').textContent)}</h3><button class="close" aria-label="Close">✕</button></header>${c.proof()}`;
+  $('#proof').classList.add('open'); $('#proof .close').onclick = closeProof; }
+function closeProof() { $('#proof').classList.remove('open'); }
+document.addEventListener('click', e => { const p = e.target.closest('[data-proof]'); if (p) openProof(+p.dataset.proof); const g = e.target.closest('[data-go]'); if (g) go(+g.dataset.go); });
+let auto = null;
+function stopAuto() { if (auto) { clearInterval(auto); auto = null; } }
+$('#auto').onclick = () => { stopAuto(); go(1); auto = setInterval(() => { if (cur >= CH.length - 1) return stopAuto(); go(cur + 1); }, 4300); };
+$('#walk').onclick = () => go(1);
+const visible = () => { const y = $('#deck').scrollTop + innerHeight * .4; let k = 0; secs.forEach((s, i) => { if (s.offsetTop <= y) k = i; }); return k; };
+addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (performance.now() - lastGo > 900) cur = visible();
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); stopAuto(); go(cur + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); stopAuto(); go(cur - 1); }
+  else if (e.key === 'Enter') { $('#proof').classList.contains('open') ? closeProof() : openProof(cur); }
+  else if (e.key === 'Escape') closeProof();
+  else if (e.key.toLowerCase() === 'p') { document.body.classList.toggle('present'); if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => {}); }
+});
+const dial = $('#dial');
+if (dial) { const draw = () => { const r = pr[+dial.value]; if (!r) return; $('#dialOut').innerHTML = `<p class="note" style="margin-top:10px">Alert at ${pct(r.thr)} or more</p>` + vs(r.precision ?? 0, 'alerts came true', r.recall, 'tenders caught') + `<p class="note">${fmt(Math.round(r.alerts_per_snapshot))} alerts per forecast day</p>`; }; dial.oninput = draw; draw(); }
+const h = +location.hash.slice(1); if (h > 0) setTimeout(() => go(h), 50);
+</script>
+</body></html>

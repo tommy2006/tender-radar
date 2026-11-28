@@ -1,0 +1,232 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tender Radar slides</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet"><style>:root {
+  --ink: #13233a; --ink-2: #3d4f66; --ink-3: #5d6e83; --paper: #f7f9fb; --paper-2: #e8edf2; --blue: #1f4fbf; --blue-soft: #d9e6f7;
+  --s1: #2a78d6; --s2: #eb6834; --s3: #1baf7a; --s4: #c98500; --s5: #d55181; --s6: #0a7a0a; --s7: #6250d6; --good: #0a7a0a;
+}
+body { font-family: 'Public Sans', Arial, sans-serif; color: var(--ink); }
+section { padding: 128px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 40px; box-sizing: border-box; }
+section.alt { background: var(--paper-2); }
+section.dark { background: var(--ink); color: #f2f5f8; }
+section.blue { background: var(--blue); color: #f7f9fb; }
+section.withfoot { padding: 128px 128px 160px; }
+h1 { font-family: 'Libre Baskerville', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1.12; }
+h2 { font-family: 'Libre Baskerville', Georgia, serif; font-size: 60px; font-weight: 700; line-height: 1.15; }
+h3 { font-family: 'Public Sans', Arial, sans-serif; font-size: 36px; font-weight: 700; line-height: 1.2; }
+p { font-size: 32px; line-height: 1.4; color: var(--ink-2); }
+.dark p, .dark .sub { color: #c6d1de; }
+.blue p { color: #e6eefb; }
+.sub { font-size: 40px; line-height: 1.35; color: var(--ink-2); max-width: 1400px; }
+.small { font-size: 24px; color: var(--ink-3); }
+.dark .small { color: #9fb0c4; }
+.cols { display: flex; gap: 40px; }
+.card { flex: 1; background: #ffffff; border-radius: 12px; padding: 36px; display: flex; flex-direction: column; gap: 14px; border-top: 6px solid var(--blue); }
+.alt .card { background: var(--paper); }
+.card p { font-size: 28px; }
+.card .num { font-size: 96px; font-weight: 700; color: var(--blue); line-height: 1; }
+.card .lab { font-size: 26px; color: var(--ink-3); }
+.big { font-size: 160px; font-weight: 700; line-height: 1; color: #ffffff; }
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--ink-3); }
+.dark .foot { color: #9fb0c4; }
+table { font-size: 28px; color: var(--ink); width: 100%; }
+.step { display: flex; gap: 28px; align-items: flex-start; }
+.dot { width: 28px; height: 28px; border-radius: 14px; flex: none; margin-top: 8px; }
+.timeline { display: flex; flex-direction: column; gap: 22px; }
+.tl-date { font-size: 28px; font-weight: 700; width: 260px; flex: none; color: var(--ink); }
+.tl-text { font-size: 28px; color: var(--ink-2); line-height: 1.35; }
+.case { flex: 1; background: #ffffff; border-radius: 12px; padding: 40px; display: flex; flex-direction: column; gap: 26px; }
+.formula { font-family: 'Libre Baskerville', Georgia, serif; font-size: 44px; color: var(--ink); background: #ffffff; border-radius: 12px; padding: 36px 44px; }
+.pill { display: inline-block; font-size: 24px; padding: 6px 16px; border-radius: 20px; background: var(--blue-soft); color: var(--ink); }
+.reveal { animation: rise 600ms ease-out both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+*{margin:0}body{background:#cfd8e2;font-family:'Public Sans',Arial,sans-serif}@media (prefers-color-scheme:dark){body{background:#0b111c}}
+.wrap{max-width:1280px;margin:0 auto;padding:24px 16px 64px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;color:#13233a}
+@media (prefers-color-scheme:dark){.top{color:#eef2f7}.top a{color:#86b6ef}}.frame{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;border-radius:10px;margin-bottom:10px;box-shadow:0 2px 12px rgba(0,0,0,.18)}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}section aside{display:none}
+details{margin:0 0 30px;font-size:15px;color:#3d4f66}@media (prefers-color-scheme:dark){details{color:#c3cedb}}
+section th,section td{text-align:left;padding:16px 14px;border-bottom:1px solid #c3ccd6}section th{font-size:24px;color:#5d6e83}section ul{padding-left:1.2em}</style></head><body><div class="wrap"><div class="top"><b>Tender Radar: slides</b><a href="../">Back to the overview</a></div><div class="frame"><section id="cover" class="dark" data-transition="fade" style="justify-content:center">
+<h1 class="reveal" style="max-width:1500px">Tender Radar</h1>
+<p class="sub reveal" style="animation-delay:150ms">See public tenders before they are published: who will buy what, roughly when, and whom to call by when.</p>
+<p class="small reveal" style="animation-delay:300ms">A federated, rule-based forecaster for Viran’s “Win before the tender drops” challenge. Aaltoes Prompt Strategy Hackathon, 28–29 Nov 2026.</p>
+<aside>One line: we read the public paper trail that comes before a tender, turn it into a readable probability, train it across companies without sharing their data, and filter it to what each company can actually win.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>One line: we read the public paper trail that comes before a tender, turn it into a readable probability, train it across companies without sharing their data, and filter it to what each company can actually win.</p></details><div class="frame"><section id="problem" class="withfoot">
+<h2>By the time a tender is public, most of it is decided</h2>
+<div class="cols">
+<div class="card reveal"><p class="num">77</p><p class="lab">days, median, from call for tenders to contract start: far too late to shape what is bought</p></div>
+<div class="card reveal" style="animation-delay:120ms"><p class="num">1 in 4</p><p class="lab">EU contracts get a single bid: incumbents renew uncontested</p></div>
+<div class="card reveal" style="animation-delay:240ms"><p class="num">Months</p><p class="lab">earlier, the specification is written by whoever talked to the buyer first</p></div>
+</div>
+<p>Viran, and everyone else, only sees the tender once it is published. Their customers need to see it before it exists.</p>
+<p class="foot">Source: Viran challenge brief, 28 Nov 2026</p>
+<aside>This is Viran’s own framing. Our job: turn public information that appears before the tender into a dated, explainable forecast.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>This is Viran’s own framing. Our job: turn public information that appears before the tender into a dated, explainable forecast.</p></details><div class="frame"><section id="idea" class="alt">
+<h2>Tenders leave a public paper trail first</h2>
+<div class="cols" style="align-items:stretch">
+<div class="card reveal"><h3>X: the signals</h3><p>Advance notices, cancellations, expiring contracts, purchase cycles, World Bank procurement plans. Tested and rejected: EU research grants, mined “A then B” pairs.</p></div>
+<div class="card reveal" style="animation-delay:120ms;border-top-color:var(--s4)"><h3>The score</h3><p>Each signal is a rule with a learned weight. The weights add up to a probability you can read line by line.</p></div>
+<div class="card reveal" style="animation-delay:240ms;border-top-color:var(--good)"><h3>Y: the tender</h3><p>A call for tenders by that buyer in that category, published within the window. Checked against TED and national portals.</p></div>
+</div>
+<p>The tender data is the source of truth (Y). For re-tenders it is also the signal (X). The real hunt is for other public sources that point at Y earlier, and a fair way to test every one of them.</p>
+<aside>This mirrors what the judge told us tonight: the dataset is Y; find X; a trustworthy way to test signals beats one proven signal.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>This mirrors what the judge told us tonight: the dataset is Y; find X; a trustworthy way to test signals beats one proven signal.</p></details><div class="frame"><section id="toprules" class="withfoot">
+<h2>The strongest rules we found</h2>
+<table>
+<tr><th style="width:44%">Signal (X)</th><th style="width:20%">Came true</th><th style="width:16%">Lead time</th><th style="width:20%">Evidence</th></tr>
+<tr><td>Buyer’s own buying rhythm is due</td><td>39% (silent: 9%)</td><td>44 days</td><td>272,907 checks</td></tr>
+<tr><td>World Bank general procurement notice</td><td>72% (backwards: 27%)</td><td>41 days</td><td>173 projects, 79 countries</td></tr>
+<tr><td>Cancelled tender, then relaunch</td><td>41% (silent: 12%)</td><td>33 days</td><td>57,954 checks</td></tr>
+<tr><td>Advance notice to shorten deadlines</td><td>35% (silent: 13%)</td><td>44 days</td><td>17,563 checks</td></tr>
+<tr><td>Advance information notice</td><td>34% (silent: 13%)</td><td>46 days</td><td>45,993 checks</td></tr>
+<tr><td>Contract end date is near</td><td>34% (silent: 12%)</td><td>51 days</td><td>136,481 checks</td></tr>
+</table>
+<p style="font-size:28px">“Silent” is the rate where the rule does not fire; “backwards” runs the same search back in time. Every rule here beats its baseline with non-overlapping 95% intervals on the final exam.</p>
+<p class="foot">Sources: six years of TED (3.75 million notices, 44 countries) plus the Viran dataset, and World Bank procurement notices. Final exam: forecasts made Mar to May 2026, 180-day window</p>
+<aside>Came true = a call by that buyer in that category within 180 days. Lead time = median days from the forecast to the call. The World Bank row is an outside source and works outside the EU.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Came true = a call by that buyer in that category within 180 days. Lead time = median days from the forecast to the call. The World Bank row is an outside source and works outside the EU.</p></details><div class="frame"><section id="allrules" class="alt withfoot">
+<h2>Every other rule, and its status</h2>
+<div class="cols">
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3>Kept: held on held-out data</h3>
+<ul style="font-size:26px;line-height:1.45;color:var(--ink-2)">
+<li>Purchase cycles: same buyer, same category, 1 and 2 years ago</li>
+<li>Framework expiry clock; end date plus renewal options (the stated end date predicts better)</li>
+<li>Advance notice used as the call: holds, but weak (19% vs 13%)</li>
+<li>Context: topic waves, EU-funded buyer, active buyer</li>
+<li>Holding back: just tendered; framework still running</li>
+</ul>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:14px">
+<h3>Rejected: did not beat chance</h3>
+<ul style="font-size:26px;line-height:1.45;color:var(--ink-2)">
+<li>EU research grants: 68,353 matched, no tender category follows</li>
+<li>Mined “A then B” pairs: 0 of 49,601 significant on six years</li>
+<li>Three and four-year cycles: worse than silence (10% vs 14%)</li>
+<li>Direct award, then competitive call: 0 of 131</li>
+<li>Documents saying “a separate procurement will follow”</li>
+<li>Contract changes as a weak-incumbent sign</li>
+</ul>
+</div>
+</div>
+<p class="foot">A rule stays only if it beats the rows where it is silent with non-overlapping 95% intervals and improves the model on tuning data</p>
+<aside>Showing rejected rules is deliberate: it is the proof that the test bench can say no. The grant and mined-pair ideas looked good on one year of data and failed on six.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Showing rejected rules is deliberate: it is the proof that the test bench can say no. The grant and mined-pair ideas looked good on one year of data and failed on six.</p></details><div class="frame"><section id="proof">
+<h2>Proof: the signal came first</h2>
+<div class="cols">
+<div class="case reveal">
+<h3>Riga: road markings, relaunched</h3>
+<div class="timeline">
+<div class="step"><span class="dot" style="background:var(--s1)"></span><p class="tl-date">16 Apr 2026</p><p class="tl-text">Cancelled: road-marking upkeep, 2026 to 2030</p></div>
+<div class="step"><span class="dot" style="background:var(--ink)"></span><p class="tl-date">1 May 2026</p><p class="tl-text">Forecast: construction call, 96%</p></div>
+<div class="step"><span class="dot" style="background:var(--good)"></span><p class="tl-date">13 Jul 2026</p><p class="tl-text">Call published: road-marking upkeep, 2026 to 2028</p></div>
+</div>
+<h3 style="margin-top:20px">Poland: grid operator PSE</h3>
+<div class="timeline">
+<div class="step"><span class="dot" style="background:var(--s1)"></span><p class="tl-date">13 Feb 2026</p><p class="tl-text">Periodic advance notice of planned purchases</p></div>
+<div class="step"><span class="dot" style="background:var(--good)"></span><p class="tl-date">30 Apr 2026</p><p class="tl-text">Call published: substation protection gear (forecast on 1 Mar: 96%)</p></div>
+</div>
+</div>
+<div class="case reveal" style="animation-delay:150ms">
+<h3>Czechia: state IT agency, one-year cycle</h3>
+<div class="timeline">
+<div class="step"><span class="dot" style="background:var(--s4)"></span><p class="tl-date">28 Mar 2025</p><p class="tl-text">Call: IT services framework (SAP consultants)</p></div>
+<div class="step"><span class="dot" style="background:var(--ink)"></span><p class="tl-date">1 Mar 2026</p><p class="tl-text">Forecast: one-year cycle due, 81%</p></div>
+<div class="step"><span class="dot" style="background:var(--good)"></span><p class="tl-date">25 Mar 2026</p><p class="tl-text">Call published: IT services framework (network support)</p></div>
+</div>
+<p style="margin-top:24px">Replay of 1 March 2026: of the 1,500 forecasts made that day, 1,411 came true within 180 days.</p>
+</div>
+</div>
+<aside>Each forecast used only notices public on the forecast day, and links to the TED notice (TED 261569-2026 then 482828-2026; 104397-2026 then 296395-2026; 200677-2025 then 204958-2026). The map’s Replay mode shows hundreds of these at once.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Each forecast used only notices public on the forecast day, and links to the TED notice (TED 261569-2026 then 482828-2026; 104397-2026 then 296395-2026; 200677-2025 then 204958-2026). The map’s Replay mode shows hundreds of these at once.</p></details><div class="frame"><section id="model" class="alt">
+<h2>A score you can read, not a black box</h2>
+<p class="formula">chance of a tender = sum of rule weights, turned into a probability</p>
+<div class="cols">
+<div class="card"><h3>Only explicit rules</h3><p>Every input is a deterministic rule computed from notices public on the forecast day. Signal rules can only raise the probability.</p></div>
+<div class="card"><h3>Every forecast explains itself</h3><p>Click a forecast: which rules fired, how much each added, and links to the notices behind them.</p></div>
+<div class="card"><h3>No leaks</h3><p>Learn, tune and final exam are separate periods with gaps between them. 15% of buyers stay hidden until the final exam.</p></div>
+</div>
+<aside>Logistic score over rules. Weights for signal rules are constrained to be non-negative. Rules are pruned on validation until every remaining one holds. Probabilities are calibrated.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Logistic score over rules. Weights for signal rules are constrained to be non-negative. Rules are pruned on validation until every remaining one holds. Probabilities are calibrated.</p></details><div class="frame"><section id="federated" class="dark withfoot">
+<h2>Learning together, sharing nothing</h2>
+<p class="sub">29 simulated supplier companies in 25 countries each train their own copy on their own market. Only the weights travel, masked so the aggregator can only read their sum.</p>
+<div class="cols">
+<div class="card" style="background:#1c3150;border-top-color:#5598e7"><p class="num" style="color:#86b6ef">0.83</p><p class="lab" style="color:#c6d1de">federated, sharing only weights: within 0.002 of pooling all data (0.84)</p></div>
+<div class="card" style="background:#1c3150;border-top-color:#5598e7"><p class="num" style="color:#86b6ef">Live</p><p class="lab" style="color:#c6d1de">on Maritime: 28 companies, 591,612 rows kept local, 20 rounds, the same result as the local run</p></div>
+<div class="card" style="background:#1c3150;border-top-color:#9fb0c4"><p class="num" style="color:#c6d1de">0 rows</p><p class="lab" style="color:#c6d1de">of company data ever leave a company</p></div>
+</div>
+<p>An aggregator machine and a company machine talk over the internet; the public status page shows every round. Calibration is federated too: companies share only counts per score bin.</p>
+<p class="foot">Average per company on the final exam (AUC; 0.5 = coin flip). Training alone: 0.83; the shared starting model: 0.77. Six years of TED, 180-day window</p>
+<aside>FedAvg with a proximal term, weighted by rows; per-country offsets weighted by each company’s rows in that country; pairwise secure-aggregation masks that cancel only in the sum; optional clipping plus noise. The free trial allows two machines awake, so one machine hosts all 28 companies.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>FedAvg with a proximal term, weighted by rows; per-country offsets weighted by each company’s rows in that country; pairwise secure-aggregation masks that cancel only in the sum; optional clipping plus noise. The free trial allows two machines awake, so one machine hosts all 28 companies.</p></details><div class="frame"><section id="fit">
+<h2>Can this company actually win it?</h2>
+<div class="cols">
+<div style="flex:1.2;display:flex;flex-direction:column;gap:18px">
+<div class="step"><span class="dot" style="background:var(--blue)"></span><p class="tl-text"><b>Legal entity.</b> An EU entity bids anywhere in the EU; Japan needs a Japanese entity.</p></div>
+<div class="step"><span class="dot" style="background:var(--blue)"></span><p class="tl-text"><b>Category.</b> Only what it sells, best-matching past projects first.</p></div>
+<div class="step"><span class="dot" style="background:var(--blue)"></span><p class="tl-text"><b>Physical range.</b> Construction, cleaning, catering only inside its regions.</p></div>
+<div class="step"><span class="dot" style="background:var(--blue)"></span><p class="tl-text"><b>Capacity.</b> Buyers may ask for turnover up to twice the yearly value (EU law).</p></div>
+<div class="step"><span class="dot" style="background:var(--blue)"></span><p class="tl-text"><b>Unsure requirements.</b> Each criterion we cannot confirm lowers the rating.</p></div>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<div class="card"><h3>Small company</h3><p>A few forecasts it can act on, threshold 55%, at most 5 a month.</p></div>
+<div class="card" style="border-top-color:var(--s3)"><h3>Large company</h3><p>Every semi-match from 15%; its bid team sorts the list itself.</p></div>
+</div>
+</div>
+<p style="font-size:28px">Straight from Viran’s lunch Q&amp;A. Each shortlist ends with a contact-by date and a ready pre-market message for the buyer’s procurement team.</p>
+<aside>Demo: the map’s Company view shows the funnel from every forecast to the shortlist; “Find your company” profiles any real supplier from its public contract wins.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Demo: the map’s Company view shows the funnel from every forecast to the shortlist; “Find your company” profiles any real supplier from its public contract wins.</p></details><div class="frame"><section id="lab" class="alt">
+<h2>The Signal Lab: test any source the same way</h2>
+<div class="cols">
+<div class="card"><h3>1. Discover</h3><p>On older data only: which tender categories follow this source more often than chance.</p></div>
+<div class="card"><h3>2. Prove</h3><p>On newer data: share of signals followed by a tender, against the same search run backwards in time.</p></div>
+<div class="card"><h3>3. Decide</h3><p>A source becomes a rule only if it holds and improves the model. Rejected ideas are reported too.</p></div>
+</div>
+<div class="cols">
+<div class="card" style="border-top-color:var(--good)"><h3>World Bank procurement plans</h3><p>Holds: 72% vs 27% backwards, 79 countries, typical lead 41 days.</p></div>
+<div class="card" style="border-top-color:var(--s4)"><h3>EU research grants (CORDIS)</h3><p>Rejected: 68,353 grants matched to 2,807 buyers, but no tender category follows them.</p></div>
+<div class="card" style="border-top-color:var(--s7)"><h3>Your idea</h3><p>Any dated list with a buyer name: one command, same test.</p></div>
+</div>
+<aside>Command: python signal_lab.py --csv council.csv --name "Council decisions". Columns: date, country, buyer_name, optional buyer_id. The grant result is the bench saying no on six years of data: the matching works, the timing signal is not there.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Command: python signal_lab.py --csv council.csv --name "Council decisions". Columns: date, country, buyer_name, optional buyer_id. The grant result is the bench saying no on six years of data: the matching works, the timing signal is not there.</p></details><div class="frame"><section id="results" class="blue withfoot">
+<h2 style="color:#f7f9fb">Results on data the model never saw</h2>
+<div class="cols">
+<div style="flex:1"><p class="big">97%</p><p>of the top 1,000 forecasts came true (99 of the top 100), where a random pick gets 13%</p></div>
+<div style="flex:1"><p class="big">75%</p><p>of forecasts we were at least 70% sure about came true: the probabilities are honest</p></div>
+<div style="flex:1"><p class="big">0.83</p><p>ranking quality (AUC), the same on buyers never seen in training</p></div>
+</div>
+<p>Replay: of 1,500 forecasts made on 1 Mar 2026, 1,411 came true within 180 days.</p>
+<p class="foot" style="color:#d9e6f7">Six years of TED (3.75 million notices, 232,355 buyers, 44 countries) plus the Viran dataset. 180-day window, final exam on forecasts made Mar to May 2026.</p>
+<aside>Base rate 13% = share of candidate buyer-category pairs that tendered within 180 days. Interim run on the Viran year alone: AUC 0.79, so six years of history added 0.04. Calibration is federated: companies share only counts per score bin.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Base rate 13% = share of candidate buyer-category pairs that tendered within 180 days. Interim run on the Viran year alone: AUC 0.79, so six years of history added 0.04. Calibration is federated: companies share only counts per score bin.</p></details><div class="frame"><section id="tuning">
+<h2>Fewer false alarms, or fewer misses? You choose</h2>
+<table>
+<tr><th style="width:34%">Knob</th><th style="width:33%">Turn it for fewer misses</th><th style="width:33%">Turn it for fewer false alarms</th></tr>
+<tr><td>Alert threshold</td><td>Lower it</td><td>Raise it</td></tr>
+<tr><td>Rule time windows</td><td>Widen them</td><td>Narrow them</td></tr>
+<tr><td>Rule set</td><td>Add rules that hold</td><td>Keep only the strongest</td></tr>
+<tr><td>Company-size threshold</td><td>Large: 15%</td><td>Small: 55%</td></tr>
+<tr><td>Unknown requirements</td><td>Soften the penalty</td><td>Penalise each unknown more</td></tr>
+</table>
+<p>Viran said misses hurt more than false alarms, up to a point, so the default leans toward catching tenders. The map’s trust chapter shows measured precision and recall at every threshold.</p>
+<aside>This answers the judge’s request: explain what to tune for fewer false positives or fewer false negatives.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>This answers the judge’s request: explain what to tune for fewer false positives or fewer false negatives.</p></details><div class="frame"><section id="close" class="dark" style="justify-content:center">
+<h2>What Viran gets on Monday</h2>
+<div class="cols">
+<div class="card" style="background:#1c3150;border-top-color:#5598e7"><h3 style="color:#f2f5f8">A pipeline</h3><p>Public notices in, dated forecasts out, every one traceable to its source notices.</p></div>
+<div class="card" style="background:#1c3150;border-top-color:#1baf7a"><h3 style="color:#f2f5f8">A Signal Lab</h3><p>Any new source idea tested the same honest way, in any country.</p></div>
+<div class="card" style="background:#1c3150;border-top-color:#c98500"><h3 style="color:#f2f5f8">A customer view</h3><p>Shortlists that respect entity, range and capacity, with a contact-by date and a draft message.</p></div>
+</div>
+<p class="sub">Live demo: the 3D map, with Replay the past, Find your company and the pre-market contact pack.</p>
+<aside>Close on the map: Replay the past is the strongest single proof moment.</aside>
+</section>
+</div><details><summary>Speaker note</summary><p>Close on the map: Replay the past is the strongest single proof moment.</p></details></div><script>const fit=()=>document.querySelectorAll('.frame').forEach(f=>f.firstElementChild.style.transform=`scale(${f.clientWidth/1920})`);addEventListener('resize',fit);fit();document.fonts&&document.fonts.ready.then(fit);</script></body></html>

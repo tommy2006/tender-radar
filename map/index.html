@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tender Radar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Tokens. The look comes from the subject: an official notice journal laid on a survey table of Europe. */
+  :root {
+    color-scheme: light;
+    --table:#e8edf2; --paper:#ffffff; --paper-2:#f4f7fa; --rule:#d3dce6; --rule-strong:#a9b8c8;
+    --ink:#13233a; --ink-2:#475a70; --ink-3:#6b7c90; --blue:#1f4fbf;
+    --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#6250d6;
+    --good:#0a7a0a; --warning:#a86a00; --critical:#c62f2f;
+    --rail:410px;
+  }
+  * { box-sizing:border-box; }
+  html, body { margin:0; height:100%; background:var(--table); color:var(--ink); font:15px/1.55 'Public Sans', system-ui, sans-serif; overflow:hidden; }
+  button, select, input, textarea { font:inherit; color:inherit; }
+  :focus-visible { outline:3px solid var(--blue); outline-offset:2px; border-radius:4px; }
+  a { color:var(--blue); }
+  #c { position:fixed; inset:0; display:block; }
+  /* the story column reads like a printed notice */
+  #rail { position:fixed; top:0; left:0; bottom:0; width:var(--rail); background:var(--paper); border-right:1px solid var(--rule); display:flex; flex-direction:column; z-index:5; }
+  #brand { padding:18px 22px 14px; border-bottom:2px solid var(--ink); }
+  #brand h1 { font-size:22px; margin:0; letter-spacing:-.3px; }
+  #brand p { margin:2px 0 10px; font-size:13px; color:var(--ink-2); }
+  #modes { display:flex; gap:0; border:1px solid var(--rule-strong); border-radius:6px; overflow:hidden; width:max-content; }
+  #modes button { background:var(--paper); border:0; border-right:1px solid var(--rule-strong); padding:5px 12px; cursor:pointer; font-size:13px; color:var(--ink-2); }
+  #modes button:last-child { border-right:0; }
+  #modes button.on { background:var(--ink); color:#fff; }
+  #chapter { flex:1; overflow:auto; padding:20px 22px; }
+  #chapter h2 { font-size:24px; line-height:1.2; margin:0 0 12px; letter-spacing:-.4px; max-width:30ch; }
+  #chapter .count { font-size:13px; color:var(--ink-3); margin-bottom:6px; }
+  #chapter p { color:var(--ink-2); margin:8px 0; max-width:62ch; }
+  #chapter h3 { font-size:15px; margin:18px 0 6px; }
+  #nav { display:flex; align-items:center; gap:10px; padding:12px 22px; border-top:1px solid var(--rule); }
+  #nav .count { flex:1; text-align:center; font-size:13px; color:var(--ink-3); }
+  .btn { background:var(--paper); border:1px solid var(--rule-strong); border-radius:6px; padding:7px 14px; cursor:pointer; }
+  .btn:hover { border-color:var(--ink); }
+  .btn.primary { background:var(--blue); border-color:var(--blue); color:#fff; font-weight:600; }
+  .btn:disabled { opacity:.35; cursor:default; }
+  .fam { display:grid; grid-template-columns:22px 1fr auto; gap:10px; align-items:start; padding:10px 6px; border-bottom:1px solid var(--rule); cursor:pointer; }
+  .fam:hover, .fam.on { background:var(--paper-2); }
+  .fam .t { font-weight:600; } .fam .d { font-size:13px; color:var(--ink-2); }
+  .fam .x { font-size:13px; color:var(--ink-2); text-align:right; white-space:nowrap; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:3px; border:1px solid var(--rule-strong); color:var(--ink-2); margin:2px 4px 2px 0; }
+  .tag.good { border-color:var(--good); color:var(--good); } .tag.bad { border-color:var(--critical); color:var(--critical); } .tag.warn { border-color:var(--warning); color:var(--warning); }
+  dl.fields { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; margin:8px 0; font-size:14px; }
+  dl.fields dt { color:var(--ink-3); } dl.fields dd { margin:0; font-weight:600; text-align:right; }
+  .note { font-size:13px; color:var(--ink-3); }
+  .quote { border-left:3px solid var(--rule-strong); padding:4px 12px; color:var(--ink-2); margin:10px 0; }
+  .bars .b { display:grid; grid-template-columns:150px 1fr 44px; gap:8px; align-items:center; font-size:13px; margin:5px 0; }
+  .bars .track { height:8px; background:var(--paper-2); border-radius:4px; overflow:hidden; }
+  .bars .fill { display:block; height:100%; background:var(--blue); border-radius:4px; }
+  .bars .val { text-align:right; font-variant-numeric:tabular-nums; }
+  ol.steps { padding-left:22px; margin:8px 0; } ol.steps li { margin:7px 0; }
+  .case { margin:10px 0 0; }
+  .ev { display:grid; grid-template-columns:14px 92px 1fr auto; gap:8px; align-items:baseline; font-size:14px; padding:4px 0; border-bottom:1px solid var(--rule); }
+  .ev i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  svg text { fill:var(--ink-3); font-size:11px; font-family:inherit; }
+  .score { display:flex; gap:22px; align-items:baseline; margin:10px 0; }
+  .score .v { font-size:30px; font-weight:700; letter-spacing:-.8px; } .score .l { font-size:13px; color:var(--ink-3); }
+  /* tools */
+  #tools { position:fixed; top:12px; right:12px; display:flex; gap:8px; z-index:6; }
+  #tools input, #tools select { background:var(--paper); border:1px solid var(--rule-strong); border-radius:6px; padding:7px 10px; }
+  #search { width:210px; }
+  #whoWrap { position:relative; }
+  #who { width:240px; }
+  #whoList { position:absolute; top:40px; right:0; width:340px; max-height:320px; overflow:auto; background:var(--paper); border:1px solid var(--rule-strong); border-radius:6px; display:none; }
+  #whoList div { padding:7px 10px; border-bottom:1px solid var(--rule); cursor:pointer; font-size:14px; }
+  #whoList div:hover { background:var(--paper-2); }
+  /* legend */
+  #legend { position:fixed; left:calc(var(--rail) + 14px); bottom:92px; background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:10px 12px; font-size:13px; z-index:4; width:250px; }
+  #legend .chip { display:flex; align-items:center; gap:8px; padding:2px 2px; cursor:pointer; border-radius:3px; }
+  #legend .chip.off { opacity:.35; }
+  #legend .hint { color:var(--ink-3); margin-top:6px; font-size:12px; }
+  /* timeline */
+  #time { position:fixed; left:calc(var(--rail) + 14px); right:12px; bottom:12px; background:var(--paper); border:1px solid var(--rule); border-radius:6px; padding:6px 14px 8px; z-index:4; }
+  #hist { height:30px; display:block; width:100%; }
+  #trow { display:flex; align-items:center; gap:10px; }
+  #slider { flex:1; accent-color:var(--blue); }
+  #tlabel { font-size:13px; color:var(--ink-2); min-width:200px; text-align:right; font-variant-numeric:tabular-nums; }
+  /* drawer = the notice */
+  #drawer { position:fixed; top:60px; right:12px; bottom:92px; width:410px; overflow:auto; padding:0 20px 18px; z-index:6; background:var(--paper); border:1px solid var(--rule); border-radius:6px; transform:translateX(440px); transition:transform .25s ease; }
+  #drawer.open { transform:none; }
+  #drawer header { position:sticky; top:0; background:var(--paper); padding:14px 0 10px; border-bottom:2px solid var(--ink); margin-bottom:8px; display:flex; gap:10px; align-items:flex-start; }
+  #drawer header h2 { font-size:18px; margin:0; line-height:1.3; flex:1; }
+  #drawer .close { background:none; border:1px solid var(--rule-strong); border-radius:6px; width:30px; height:30px; cursor:pointer; flex:none; }
+  .sentence { font-size:17px; margin:10px 0; }
+  .why { padding:10px 12px; background:var(--paper-2); border-radius:4px; font-size:14px; color:var(--ink-2); }
+  .why b { color:var(--ink); }
+  textarea.draft { width:100%; min-height:220px; border:1px solid var(--rule-strong); border-radius:6px; padding:10px; font-size:13px; line-height:1.5; background:var(--paper-2); }
+  #list .item { display:grid; grid-template-columns:12px 1fr auto; gap:8px; padding:8px 2px; border-bottom:1px solid var(--rule); cursor:pointer; font-size:14px; }
+  #list .item:hover { background:var(--paper-2); }
+  #list .sw { width:10px; height:10px; border-radius:2px; margin-top:6px; }
+  #tip { position:fixed; pointer-events:none; display:none; padding:8px 10px; font-size:13px; max-width:300px; z-index:9; background:var(--paper); border:1px solid var(--rule-strong); border-radius:6px; box-shadow:0 2px 8px rgba(19,35,58,.12); }
+  .lbl { color:var(--ink); font-size:12px; padding:1px 6px; background:rgba(255,255,255,.85); border:1px solid var(--rule); border-radius:3px; white-space:nowrap; pointer-events:none; }
+  .lbl.dim { opacity:.3; }
+  .lbl.agg { border-color:var(--blue); color:var(--blue); font-weight:600; }
+  @media (max-width: 900px) {
+    :root { --rail:100vw; }
+    #rail { top:auto; height:48vh; border-right:0; border-top:1px solid var(--rule); }
+    #legend, #time, #search { display:none; }
+    #who { width:150px; }
+    #drawer { width:auto; left:12px; bottom:auto; max-height:44vh; transform:translateY(-130%); }
+    #drawer.open { transform:none; }
+  }
+  @media (prefers-reduced-motion: reduce) { #drawer { transition:none; } }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+  "topojson-client": "https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/+esm"
+} }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+<aside id="rail">
+  <div id="brand"><h1>Tender Radar</h1><p>Public tenders, seen before they are published</p>
+    <div id="modes" role="tablist"><button data-m="story" class="on">Story</button><button data-m="replay">Replay the past</button><button data-m="explore">Explore</button></div></div>
+  <div id="chapter"></div>
+  <div id="nav"><button class="btn" id="prev">Back</button><span class="count" id="ccount"></span><button class="btn primary" id="next">Next</button></div>
+</aside>
+<div id="tools">
+  <input id="search" type="search" placeholder="Search a buyer, city or category" aria-label="Search forecasts">
+  <div id="whoWrap"><input id="who" type="search" placeholder="Find your company by name" aria-label="Find a company by name" autocomplete="off"><div id="whoList"></div></div>
+  <select id="company" aria-label="Simulated companies"><option value="">Simulated companies</option></select>
+</div>
+<div id="legend"></div>
+<div id="time">
+  <svg id="hist" preserveAspectRatio="none" aria-hidden="true"></svg>
+  <div id="trow"><button class="btn" id="play" aria-label="Play timeline">Play</button><input id="slider" type="range" min="0" step="1" aria-label="Days ahead"><span id="tlabel"></span></div>
+</div>
+<aside id="drawer" aria-live="polite"></aside>
+<div id="tip"></div>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
